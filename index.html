@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hábito</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#F7AFAF">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <img src="habito-logo.png" alt="">
+        </div>
+        <div>
+          <div class="logo-word">
+            hábito
+            <svg class="brand-flower" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.8c2 2.9 1.8 5 .1 6.2 2.3-1.2 4.3-.6 6.1 2.4-3.4 1-5.3.2-6.2-1.8.4 2.5-.8 4.2-4.1 5.2-.2-3.5.9-5.2 3.1-5.8-2.5-.2-3.9-1.7-4.1-5.2 3.3 1 4.5 2.8 4.1 5.2C9.5 7.4 10 5.3 12 2.8Z"/>
+            </svg>
+          </div>
+          <p>Ejecuta · Enfoca · Evoluciona</p>
+        </div>
+      </div>
+      <div class="date-pill" id="dateLabel"></div>
+    </header>
+
+
+    <section class="hero" aria-label="Progreso diario">
+      <svg class="hero-line" viewBox="0 0 480 80" aria-hidden="true">
+        <path d="M-20 44C46 8 104 8 169 39s126 31 190-3 104-30 141 1" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow">Hoy</p>
+        <h2>Tu rutina con calma y enfoque.</h2>
+        <div class="brand-chip">Hoy es tu mejor proyecto</div>
+        <div class="progress-wrap">
+          <div class="ring" id="progressRing"><strong id="dailyPercent">0%</strong></div>
+          <div class="progress-copy">
+            <p><strong id="doneCount">0</strong> de <strong id="totalHabits">7</strong> hábitos completados.</p>
+            <p id="dailyMessage">Empieza con una acción pequeña.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="habits">Hábitos</button>
+      <button class="tab" data-tab="water">Agua</button>
+      <button class="tab" data-tab="protein">Proteína</button>
+      <button class="tab" data-tab="stats">Stats</button>
+    </nav>
+
+    <section class="panel active" id="habits">
+      <div class="section-head">
+        <h3>Hábitos diarios</h3>
+        <span id="habitSummary">0/7</span>
+      </div>
+      <div class="habit-toolbar">
+        <button class="soft-button primary" id="newHabitBtn" type="button">+ Nuevo hábito</button>
+      </div>
+      <div class="habit-list" id="habitList"></div>
+    </section>
+
+    <section class="panel" id="water">
+      <div class="section-head">
+        <h3>Agua</h3>
+        <span id="waterSummary">0 de 8 vasos</span>
+      </div>
+      <div class="water-card card">
+        <div class="water-metrics">
+          <div><span>Meta diaria</span><strong id="waterGoalMl">1896 ml</strong></div>
+          <div><span>Tomada</span><strong id="waterTakenMl">0 ml</strong></div>
+          <div><span>Restante</span><strong id="waterLeftMl">1896 ml</strong></div>
+          <div><span>Progreso</span><strong id="waterPercent">0%</strong></div>
+        </div>
+
+        <button class="bottle-button" id="openWaterModal" type="button" aria-label="Abrir registro de agua">
+          <div class="bottle-cap"></div>
+          <div class="bottle">
+            <div class="bottle-liquid" id="bottleLiquid"></div>
+            <div class="bubble one"></div>
+            <div class="bubble two"></div>
+            <div class="bubble three"></div>
+            <div class="bubble four"></div>
+            <div class="bubble five"></div>
+            <div class="bottle-text">
+              <strong id="bottleLeft">1896 ml</strong>
+              <span>restantes</span>
+              <small id="bottleTaken">0 ml tomados</small>
+            </div>
+          </div>
+        </button>
+
+        <div class="water-actions">
+          <button class="soft-button primary" id="addWaterBtn" type="button">Añadir agua</button>
+          <button class="soft-button" id="waterGoalBtn" type="button">Meta de agua</button>
+        </div>
+
+        <div class="cups" id="cups"></div>
+        <p class="empty" id="waterNote">Cada vasito cuenta como 8 oz (237 ml).</p>
+      </div>
+    </section>
+
+    <section class="panel" id="protein">
+      <div class="section-head">
+        <h3>Proteína</h3>
+        <span id="proteinSummary">Pendiente</span>
+      </div>
+      <div class="card">
+        <div class="form-grid two">
+          <label>
+            Peso actual en libras
+            <input id="proteinWeight" type="number" inputmode="decimal" min="1" placeholder="Ej. 150">
+            <span class="field-note">La recomendación se calcula con tu peso actual. Si tu profesional te dio una meta específica, puedes usar tu peso deseado como referencia.</span>
+          </label>
+          <label>
+            Meta
+            <select id="proteinGoal">
+              <option value="maintain">Mantener</option>
+              <option value="gain">Ganar músculo</option>
+              <option value="recomp">Recomposición</option>
+            </select>
+          </label>
+        </div>
+        <div class="result-row">
+          <p>Recomendación</p>
+          <strong id="proteinGrams">0 g</strong>
+        </div>
+        <button class="protein-action" id="proteinDone">Cumplí hoy</button>
+      </div>
+    </section>
+
+    <section class="panel" id="stats">
+      <div class="section-head">
+        <h3>Estadísticas</h3>
+        <span id="historyDays">0 días</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <p>Hábitos semanal</p>
+          <strong id="weeklyHabits">0%</strong>
+          <small>Promedio de los últimos 7 días.</small>
+        </div>
+        <div class="stat">
+          <p>Hábitos mensual</p>
+          <strong id="monthlyHabits">0%</strong>
+          <small>Promedio de los últimos 30 días.</small>
+        </div>
+        <div class="stat">
+          <p>Vasos semanal</p>
+          <strong id="weeklyWater">0</strong>
+          <small>Promedio diario de agua.</small>
+        </div>
+        <div class="stat">
+          <p>Proteína</p>
+          <strong id="proteinDays">0</strong>
+          <small>Días cumplidos este mes.</small>
+        </div>
+        <div class="stat full">
+          <p>Racha de días completos</p>
+          <strong id="streakDays">0 días</strong>
+          <small>Cuenta días con hábitos al 100%, agua completa y proteína cumplida.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="sync-card" id="syncCard" aria-label="Sincronización">
+      <button class="soft-button primary wide" id="syncSheetsBtn" type="button">Guardar y sincronizar</button>
+      <div class="sync-status" id="syncStatus">Guardado en este dispositivo</div>
+    </section>
+
+    <div class="alarm-banner" id="alarmBanner" hidden>
+      <div>
+        <strong id="alarmBannerTitle">Recordatorio</strong>
+        <span id="alarmBannerText">Es hora de tu hábito.</span>
+      </div>
+      <button id="dismissAlarm" type="button">Listo</button>
+    </div>
+
+    <div class="modal-backdrop" id="waterModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="waterModalTitle">
+        <button class="modal-close" data-close-modal="waterModal" type="button" aria-label="Cerrar">×</button>
+        <h3 id="waterModalTitle">Añadir agua</h3>
+        <div class="modal-bottle">
+          <div class="bottle-cap"></div>
+          <div class="bottle compact">
+            <div class="bottle-liquid" id="modalBottleLiquid"></div>
+            <div class="bubble one"></div>
+            <div class="bubble two"></div>
+            <div class="bubble four"></div>
+            <div class="bottle-text">
+              <strong id="modalBottleLeft">0 ml</strong>
+              <span>restantes</span>
+            </div>
+          </div>
+        </div>
+        <label>
+          Cantidad
+          <select id="waterAddAmount">
+            <option value="1">1 vaso = 237 ml</option>
+            <option value="2">2 vasos = 473 ml</option>
+            <option value="3">3 vasos = 710 ml</option>
+            <option value="4">4 vasos = 946 ml</option>
+          </select>
+        </label>
+        <button class="soft-button primary wide" id="confirmAddWater" type="button">Añadir</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="goalModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+        <button class="modal-close" data-close-modal="goalModal" type="button" aria-label="Cerrar">×</button>
+        <h3 id="goalModalTitle">Meta de agua</h3>
+        <label>
+          Vasos de 8 oz al día
+          <input id="waterGoalCupsInput" type="number" min="1" max="30" inputmode="numeric">
+          <span class="field-note" id="waterGoalPreview">8 vasos de 8 oz (1896 ml)</span>
+        </label>
+        <div class="preset-grid" id="waterPresets"></div>
+        <button class="soft-button primary wide" id="saveWaterGoal" type="button">Guardar meta</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="alarmModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="alarmModalTitle">
+        <button class="modal-close" data-close-modal="alarmModal" type="button" aria-label="Cerrar">×</button>
+        <h3 id="alarmModalTitle">Alarma</h3>
+        <p class="modal-subtitle" id="alarmHabitName"></p>
+        <label class="toggle-row">
+          <span>Activar alarma</span>
+          <input id="alarmEnabled" type="checkbox">
+        </label>
+        <label>
+          Hora
+          <input id="alarmTime" type="time" value="08:00">
+        </label>
+        <div class="day-grid" id="alarmDays"></div>
+        <p class="notice" id="notificationNotice">Tu alarma queda guardada. Las notificaciones dependen del permiso del navegador.</p>
+        <button class="soft-button primary wide" id="saveAlarm" type="button">Guardar alarma</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="habitModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+        <button class="modal-close" data-close-modal="habitModal" type="button" aria-label="Cerrar">×</button>
+        <h3 id="habitModalTitle">Nuevo hábito</h3>
+        <div class="icon-preview" id="habitIconPreview"></div>
+        <label>
+          Nombre del hábito
+          <input id="habitNameInput" type="text" placeholder="Ej. Leer 15 min">
+        </label>
+        <label>
+          Categoría
+          <input id="habitCategoryInput" type="text" placeholder="Ej. Crecimiento">
+        </label>
+        <label>
+          Icono
+          <div class="icon-grid" id="habitIconGrid"></div>
+        </label>
+        <label class="toggle-row">
+          <span>Alarma opcional</span>
+          <input id="habitAlarmEnabled" type="checkbox">
+        </label>
+        <label>
+          Hora
+          <input id="habitAlarmTime" type="time" value="08:00">
+        </label>
+        <div class="day-grid" id="habitDays"></div>
+        <button class="soft-button primary wide" id="saveHabitBtn" type="button">Guardar</button>
+        <button class="soft-button wide" data-close-modal="habitModal" type="button">Cancelar</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
