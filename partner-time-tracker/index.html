@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros · Tiempo</title>
+  <meta name="description" content="Trackea el tiempo que tu pareja dedica a ti, al trabajo y a otras cosas.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D98FA6">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">⏱️</div>
+        <div>
+          <div class="logo-word">nosotros</div>
+          <p>¿En qué se va su tiempo?</p>
+        </div>
+      </div>
+      <div class="date-pill" id="dateLabel"></div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="today">Hoy</button>
+      <button class="tab" data-tab="history">Historial</button>
+      <button class="tab" data-tab="stats">Stats</button>
+      <button class="tab" data-tab="categories">Categorías</button>
+    </nav>
+
+    <section class="panel active" id="today">
+      <div class="card timer-card">
+        <p class="eyebrow">Cronómetro</p>
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <p class="timer-label" id="timerLabel">Ningún cronómetro activo</p>
+        <div class="category-picker" id="timerCategoryPicker"></div>
+        <div class="timer-actions">
+          <button class="soft-button primary wide" id="timerToggleBtn" type="button">Iniciar</button>
+          <button class="soft-button wide" id="timerCancelBtn" type="button" hidden>Cancelar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3>Hoy</h3>
+          <span id="todayTotal">0h 0m</span>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut" id="todayDonut">
+            <div class="donut-center">
+              <strong id="todayDonutTotal">0h</strong>
+              <span>hoy</span>
+            </div>
+          </div>
+          <div class="legend" id="todayLegend"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3>Agregar tiempo manual</h3>
+        </div>
+        <div class="form-grid two">
+          <label>
+            Categoría
+            <select id="manualCategory"></select>
+          </label>
+          <label>
+            Fecha
+            <input id="manualDate" type="date">
+          </label>
+          <label>
+            Horas
+            <input id="manualHours" type="number" inputmode="numeric" min="0" max="23" value="0">
+          </label>
+          <label>
+            Minutos
+            <input id="manualMinutes" type="number" inputmode="numeric" min="0" max="59" value="0">
+          </label>
+        </div>
+        <label>
+          Nota (opcional)
+          <input id="manualNote" type="text" placeholder="Ej. Cena juntos">
+        </label>
+        <button class="soft-button primary wide" id="addManualBtn" type="button">Agregar</button>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3>Entradas de hoy</h3>
+          <span id="todayEntryCount">0</span>
+        </div>
+        <div class="entry-list" id="todayEntryList"></div>
+        <p class="empty" id="todayEmpty">Todavía no hay registros hoy.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="history">
+      <div class="section-head">
+        <h3>Historial</h3>
+      </div>
+      <div class="range-tabs" id="historyRangeTabs">
+        <button class="range-tab active" data-range="week">7 días</button>
+        <button class="range-tab" data-range="month">30 días</button>
+        <button class="range-tab" data-range="all">Todo</button>
+      </div>
+      <div class="entry-list" id="historyList"></div>
+      <p class="empty" id="historyEmpty">Sin registros en este periodo.</p>
+    </section>
+
+    <section class="panel" id="stats">
+      <div class="section-head">
+        <h3>Estadísticas</h3>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Últimos 7 días</p>
+        <div class="bar-chart" id="weekBarChart"></div>
+      </div>
+      <div class="card">
+        <div class="section-head">
+          <h3>Este mes</h3>
+          <span id="monthTotal">0h 0m</span>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut" id="monthDonut">
+            <div class="donut-center">
+              <strong id="monthDonutTotal">0h</strong>
+              <span>este mes</span>
+            </div>
+          </div>
+          <div class="legend" id="monthLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="categories">
+      <div class="section-head">
+        <h3>Categorías</h3>
+        <span id="categoryCount">0</span>
+      </div>
+      <div class="category-list" id="categoryList"></div>
+      <button class="soft-button primary wide" id="newCategoryBtn" type="button">+ Nueva categoría</button>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="categoryModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+      <button class="modal-close" data-close-modal="categoryModal" type="button" aria-label="Cerrar">×</button>
+      <h3 id="categoryModalTitle">Nueva categoría</h3>
+      <label>
+        Nombre
+        <input id="categoryNameInput" type="text" placeholder="Ej. Amigos">
+      </label>
+      <label>
+        Emoji
+        <input id="categoryEmojiInput" type="text" maxlength="2" placeholder="Ej. 👥">
+      </label>
+      <label>
+        Color
+        <div class="color-grid" id="categoryColorGrid"></div>
+      </label>
+      <button class="soft-button primary wide" id="saveCategoryBtn" type="button">Guardar</button>
+      <button class="soft-button wide" id="deleteCategoryBtn" type="button" hidden>Eliminar categoría</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="entryModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+      <button class="modal-close" data-close-modal="entryModal" type="button" aria-label="Cerrar">×</button>
+      <h3 id="entryModalTitle">Editar entrada</h3>
+      <label>
+        Categoría
+        <select id="entryEditCategory"></select>
+      </label>
+      <label>
+        Fecha
+        <input id="entryEditDate" type="date">
+      </label>
+      <div class="form-grid two">
+        <label>
+          Horas
+          <input id="entryEditHours" type="number" inputmode="numeric" min="0" max="23">
+        </label>
+        <label>
+          Minutos
+          <input id="entryEditMinutes" type="number" inputmode="numeric" min="0" max="59">
+        </label>
+      </div>
+      <label>
+        Nota
+        <input id="entryEditNote" type="text">
+      </label>
+      <button class="soft-button primary wide" id="saveEntryBtn" type="button">Guardar</button>
+      <button class="soft-button wide" id="deleteEntryBtn" type="button">Eliminar</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
